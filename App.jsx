@@ -13,11 +13,11 @@ const statCards = [
 ];
 
 const recentActivity = [
-  { id: 1, title: 'Air conditioner service', status: 'Waiting', category: 'HVAC', time: '2m ago' },
-  { id: 2, title: 'Plumbing check', status: 'Completed', category: 'Plumbing', time: '1h ago' },
-  { id: 3, title: 'Window installation', status: 'In progress', category: 'Construction', time: '3h ago' },
-  { id: 4, title: 'Security audit', status: 'Waiting', category: 'Security', time: '5h ago' },
-  { id: 5, title: 'Electrical wiring', status: 'Completed', category: 'Electrical', time: '8h ago' },
+  { id: 1, title: 'Critical Services', status: 'Waiting', category: 'Delayed requests needing immediate action.', time: '2m ago' },
+  { id: 2, title: 'Active Services', status: 'In progress', category: 'Currently in progress.', time: '1h ago' },
+  { id: 3, title: 'Pending Services', status: 'Waiting', category: 'Waiting for approval or response.', time: '3h ago' },
+  { id: 4, title: 'Completed Services', status: 'Completed', category: 'Successfully finished tasks.', time: '5h ago' },
+  { id: 5, title: 'Performance Overview', status: 'Completed', category: 'Overall system health & trends.', time: '8h ago' },
 ];
 
 const weeklyVolume = [
@@ -104,21 +104,21 @@ function App() {
   return (
     <div className="container">
       <div className="navbar">
-        <h1>LOGO</h1>
+        <h1 className="main-logo">COLORIT</h1>
         <div>
           <ul className="header">
-            <li>HOME</li>
-            <li>SERVICE</li>
+            <li> <a className="nav-link" href="#home">HOME</a> </li>
+            <li> <a className="nav-link" href="#service-link ">SERVICE</a> </li>
             <li>TEMPLATE</li>
           </ul>
         </div>
       </div>
 
-      <section className="dashboard-page">
+      <section id="home" className="dashboard-page">
         <div className="dashboard-top">
           <div>
-            <h2>Business Owner Dashboard</h2>
-            <p>Fast access to request performance, response metrics, and recent activity.</p>
+            <h2>Business Owner Dashboard - Service Status by Color </h2>
+            <p>Each color represents the real-time health of your service operations.</p>
           </div>
           <button className="primary-action" onClick={() => setIsQuickOpen(true)}>
             + New Request
@@ -163,30 +163,47 @@ function App() {
                 <XAxis dataKey="day" tickLine={false} axisLine={false} />
                 <YAxis tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Bar dataKey="requests" fill="#5c6ac4" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="requests" fill="#7a8cf0" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
       </section>
 
-      <div className='box_container'>
+      <div id="service-link" className='box_container'>
         <div className="banner">
           <div className="left">
-            <h1 className="title">
-              C<span className='logo'> <img src={picOne} width={50} height={50} /></span>LOR PALATTE
-            </h1>
+            <motion.h1 
+              className="title"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+            >
+              C<span className='logo-icon'> <img src={picOne} width={60} height={60} /></span>LORIT <span className="subtitle-brand">PALETTE</span>
+            </motion.h1>
             <div className="subtitle">Color Palette is a collection of colors used together in design.</div>
             <div>
-              <div id="darkBox" className='darkbox'>
+              <motion.div 
+                id="darkBox" 
+                className='darkbox'
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
                 {paletteNames.length > 0 && (
-                  <div className="box">
+                  <motion.div className="box" variants={feedVariants} initial="hidden" animate="visible">
                     {apidata[paletteNames[(currentIndex - 1 + paletteNames.length) % paletteNames.length]]?.map((clr, i) => (
-                      <div key={i} className="circle" style={{ backgroundColor: clr.hex }}></div>
+                      <motion.div 
+                        key={i} 
+                        className="circle" 
+                        style={{ backgroundColor: clr.hex }}
+                        variants={itemVariants}
+                        whileHover={{ scale: 1.15, rotate: 10 }}
+                      ></motion.div>
                     ))}
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </motion.div>
             </div>
             <div className='bot'>
               <button className="btn" onClick={prevColor}>⬅ Previous</button>
@@ -204,16 +221,28 @@ function App() {
           </div>
         </div>
 
-        <div className="Color_pale">
+        <motion.div 
+          className="Color_pale"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.5 }}
+        >
           <div id="activeColor" className="palette">
             {apidata[paletteNames[currentIndex]]?.map((test, i) => (
-              <div key={i} className="right_circle" style={{ backgroundColor: test.hex }}>
+              <motion.div 
+                key={i} 
+                className="right_circle" 
+                style={{ backgroundColor: test.hex }}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.1 }}
+                whileHover={{ x: -10 }}
+              >
                 <span>{test.hex}</span>
-                <h1 className='White_content'></h1>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       <AnimatePresence>
@@ -229,10 +258,10 @@ function App() {
                 <input type="text" placeholder="Enter request title" />
                 <label>Category</label>
                 <select>
-                  <option>HVAC</option>
-                  <option>Plumbing</option>
-                  <option>Electrical</option>
-                  <option>Security</option>
+                  <option>Critical Services</option>
+                  <option>Active Services</option>
+                  <option>Pending Services</option>
+                  <option>Completed Services</option>
                 </select>
                 <label>Details</label>
                 <textarea placeholder="Describe the request" rows="5" />
